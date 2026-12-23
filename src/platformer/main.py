@@ -1,6 +1,7 @@
 """Main game loop for the Wednesday Evening Platformer."""
 
 import arcade
+
 from platformer import config, entities, levels
 
 
@@ -24,7 +25,7 @@ class PlatformerGame(arcade.Window):
 
         # Reusable HUD text objects (fast in Arcade 3.x)
         self.hud_text = arcade.Text(
-            "", 16, config.SCREEN_HEIGHT - 32, config.HUD_TEXT_COLOR, 18, bold=True
+            "", 16, config.SCREEN_HEIGHT - 32, config.HUD_TEXT_COLOR, 18, bold=True,
         )
         self.help_text = arcade.Text(
             "Move: A/D or Arrows | Jump: Space/W/Up | Restart: R",
@@ -78,11 +79,14 @@ class PlatformerGame(arcade.Window):
             self.level.coins.draw()
             self.level.goals.draw()
             self.player_list.draw()
+            self.level.enemies.draw()
 
         # 2. GUI camera (fixed on screen)
         self.gui_camera.use()
         level_name = self.level.name if self.level else ""
-        self.hud_text.text = f"{level_name}   |   Coins: {self.score}   |   Deaths: {self.deaths}"
+        self.hud_text.text = (
+            f"{level_name}   |   Coins: {self.score}   |   Deaths: {self.deaths}"
+        )
         self.hud_text.draw()
         self.help_text.draw()
 
@@ -105,6 +109,17 @@ class PlatformerGame(arcade.Window):
 
         self.physics.update()
 
+        # Move enemies
+        for enemy in self.level.enemies:
+            if enemy.change_x == 0:
+                enemy.change_x = 1  # initial speed
+
+        self.level.enemies.update()
+
+        for enemy in self.level.enemies:
+            if arcade.check_for_collision_with_list(enemy, self.level.walls):
+                enemy.change_x *= -1
+
         # Collect coins
         for coin in arcade.check_for_collision_with_list(player, self.level.coins):
             coin.remove_from_sprite_lists()
@@ -116,8 +131,9 @@ class PlatformerGame(arcade.Window):
 
         # Spikes or falling off the world -> respawn level
         if (
-            arcade.check_for_collision_with_list(player, self.level.spikes)
-            or player.center_y < -config.TILE_SIZE * 2
+                arcade.check_for_collision_with_list(player, self.level.spikes)
+                or arcade.check_for_collision_with_list(player, self.level.enemies)
+                or player.center_y < -config.TILE_SIZE * 2
         ):
             self.deaths += 1
             self.load_level(self.level_index)
@@ -137,7 +153,7 @@ class PlatformerGame(arcade.Window):
             max(player.center_y, config.SCREEN_HEIGHT / 2),
         )
         self.camera.position = arcade.math.lerp_2d(
-            self.camera.position, target, config.CAMERA_LERP
+            self.camera.position, target, config.CAMERA_LERP,
         )
 
     def on_key_press(self, key: int, modifiers: int):
@@ -161,9 +177,9 @@ class PlatformerGame(arcade.Window):
 
         # Short hop when releasing jump early
         if (
-            key in (arcade.key.SPACE, arcade.key.UP, arcade.key.W)
-            and self.level
-            and self.level.player.change_y > 0
+                key in (arcade.key.SPACE, arcade.key.UP, arcade.key.W)
+                and self.level
+                and self.level.player.change_y > 0
         ):
             self.level.player.change_y *= 0.5
 

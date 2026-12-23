@@ -14,6 +14,7 @@ ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
 TILES_DIR = ASSETS_DIR / "tiles"
 ITEMS_DIR = ASSETS_DIR / "items"
 PLAYER_DIR = ASSETS_DIR / "player"
+ENEMIES_DIR = ASSETS_DIR / "enemies"
 
 
 @dataclass
@@ -25,6 +26,7 @@ class LevelData:
     spikes: arcade.SpriteList
     bounces: arcade.SpriteList
     goals: arcade.SpriteList
+    enemies: arcade.SpriteList
 
 
 def _wall_tile_path(grid: list[str], row_idx: int, col_idx: int) -> Path:
@@ -57,6 +59,7 @@ def build_level(name: str, grid: list[str]) -> LevelData:
     spikes = arcade.SpriteList(use_spatial_hash=True)
     bounces = arcade.SpriteList(use_spatial_hash=True)
     goals = arcade.SpriteList(use_spatial_hash=True)
+    enemies = arcade.SpriteList()
 
     player = arcade.Sprite(
         PLAYER_DIR / "robot_idle.png",
@@ -118,6 +121,14 @@ def build_level(name: str, grid: list[str]) -> LevelData:
                 goal.center_x = x
                 goal.center_y = y
                 goals.append(goal)
+            elif cell == "E":
+                enemy = arcade.Sprite(
+                    ENEMIES_DIR / "fly.png",
+                    scale=config.TILE_SCALE,
+                )
+                enemy.center_x = x
+                enemy.center_y = y
+                enemies.append(enemy)
 
     player.center_x = spawn_x
     player.center_y = spawn_y
@@ -130,4 +141,5 @@ def build_level(name: str, grid: list[str]) -> LevelData:
         spikes=spikes,
         bounces=bounces,
         goals=goals,
+        enemies=enemies,
     )
