@@ -3,13 +3,27 @@ name = "wednesday-platformer"
 version = "0.1.0"
 description = "Wednesday evening hackathon 2D platformer boilerplate"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Ilya Obukhov", email = "ilya.obukhov.bs@gmail.com" }
+]
+keywords = ["arcade", "game", "platformer", "2d", "hackathon", "boilerplate"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment :: Arcade",
 ]
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "arcade>=3.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/MustD/arcade"
+Repository = "https://github.com/MustD/arcade"
+Issues = "https://github.com/MustD/arcade/issues"
 
 [project.scripts]
 platformer = "platformer.main:main"
