@@ -97,7 +97,7 @@ def build_level(name: str, grid: list[str]) -> LevelData:
 
             elif cell == "^":
                 spike = arcade.Sprite(
-                    TILES_DIR / "spikes.png",
+                    TILES_DIR / "pillow.png",
                     scale=config.TILE_SCALE,
                 )
                 spike.center_x = x
