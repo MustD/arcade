@@ -1,0 +1,10 @@
+Kenney Platformer Art Pack (Tiles, Items, Enemies, Character Sprites)
+
+License: Creative Commons Zero (CC0 1.0 Universal) — Public Domain
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You may copy, modify, distribute, and use these assets for any purpose
+(including commercial projects and hackathons) without asking permission.
+Credit is not required, though appreciated: Kenney (https://kenney.nl).
+
+Sourced from the CC0 asset pack bundled with Python Arcade.
